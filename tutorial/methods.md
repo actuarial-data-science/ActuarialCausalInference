@@ -212,6 +212,8 @@ Causal discovery from observational data has fundamental limitations:
 - Treat a learned graph as exploratory: check edge stability across bootstrap resamples and sensitivity to CI-test choice, conditioning-set limits, and background assumptions. Stability is a robustness check, not proof that the graph is correct.
 ```
 
+**Invariant Causal Prediction (ICP)** offers a complementary approach: rather than learning a full graph from conditional-independence tests, it uses multiple environments to find predictor sets whose relationship with the outcome remains invariant. Under its assumptions, ICP can produce a confidence set for direct causes; it is useful when suitable environments or interventions are available, but it is not a general replacement for SGS/PC ([Peters, Bühlmann & Meinshausen, 2016](https://doi.org/10.1111/rssb.12167)).
+
 ## Instrumental Variables
 
 When no admissible adjustment set exists, an **instrument** $I$ - a source of exogenous variation in $T$ that affects $Y$ only through $T$ - can identify a local causal effect. The instrumental-variable estimator and its two-stage least-squares implementation are developed in {doc}`instrumental_variables`.
