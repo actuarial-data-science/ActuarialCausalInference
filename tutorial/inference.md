@@ -32,9 +32,13 @@ The main causal estimands targeted in this tutorial are:
 
 * **Local Average Treatment Effect (LATE):** The effect among the *compliers* - units whose treatment status responds to an instrument $I$:
 
-    $$\text{LATE} = \mathbb{E}[Y(1) - Y(0) \mid T(I=1)=1, T(I=0)=0]$$
+    $$\text{LATE} = \mathbb{E}[Y(1) - Y(0) \mid T_i(I=1)=1, T_i(I=0)=0]$$
     
-    Recovered by instrumental-variable methods, it conditions on complier status rather than treatment receipt, so it is a distinct estimand from the ATT, and is identified only under **monotonicity** (no defiers; see {doc}`instrumental_variables`) ([Imbens & Angrist, 1994](https://doi.org/10.2307/2951620)).
+    In the binary-instrument, binary-treatment case with an unconditionally exogenous instrument, this equals the Wald ratio:
+
+    $$\text{LATE} = \frac{\mathbb{E}[Y \mid I=1] - \mathbb{E}[Y \mid I=0]}{\mathbb{E}[T \mid I=1] - \mathbb{E}[T \mid I=0]}$$
+
+    Under instrument independence, the exclusion restriction, monotonicity, and a nonzero first stage, the Wald ratio identifies the contrast in potential outcomes among compliers. With conditional rather than unconditional instrument exogeneity, covariates must be accounted for. The LATE conditions on complier status rather than treatment receipt, so it is distinct from the ATT; see {doc}`instrumental_variables` and [Imbens & Angrist (1994)](https://doi.org/10.2307/2951620).
 
 Different estimation methods target different estimands. The table below maps methods to their primary targets.
 

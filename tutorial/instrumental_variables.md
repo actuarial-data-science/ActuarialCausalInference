@@ -21,7 +21,7 @@ When unobserved confounding exists (see {numref}`fig-IV`), an instrument $I$ can
 1. *Relevance*: $I$ affects $T$
 2. *Exogenous noise*: $I \perp\!\!\!\perp U$ - the instrumental variable is independent of the unobserved confounder
 3. *Exclusion restriction*: $I$ affects $Y$ only through $T$
-4. *Monotonicity*: $T(I{=}1) \ge T(I{=}0)$ for every unit (no *defiers*) - the condition under which the instrument identifies a LATE for compliers rather than requiring a constant treatment effect
+4. *Monotonicity*: $T_i(I{=}1) \ge T_i(I{=}0)$ for every unit (where $T_i(I{=}z)$ is unit $i$'s treatment status if the instrument were set to $z$; no *defiers*) - the condition under which the instrument identifies a LATE for compliers rather than requiring a constant treatment effect
 
 These assumptions are not equally empirically assessable. Relevance can be assessed from the first stage, but evidence of relevance does not establish exogeneity or the exclusion restriction. Those are substantive assumptions that are not directly testable from the observed data alone. Over-identification tests can sometimes reject the joint validity of multiple instruments, but a failure to reject does not verify that each instrument is valid (see below).
 
