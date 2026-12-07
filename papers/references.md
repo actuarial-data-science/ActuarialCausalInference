@@ -92,6 +92,7 @@
 * **Sant'Anna, P. H. C., & Zhao, J. (2020).** *Doubly robust difference-in-differences estimators.* Journal of Econometrics, 219(1), 101-122. [DOI: 10.1016/j.jeconom.2020.06.003](https://doi.org/10.1016/j.jeconom.2020.06.003)
 * **Sargan, J. D. (1958).** *The estimation of economic relationships using instrumental variables.* Econometrica, 26(3), 393-415. [DOI: 10.2307/1907619](https://doi.org/10.2307/1907619)
 * **Semenova, V., & Chernozhukov, V. (2021).** *Debiased machine learning of conditional average treatment effects and other causal functions.* The Econometrics Journal, 24(2), 264-289. [DOI: 10.1093/ectj/utaa027](https://doi.org/10.1093/ectj/utaa027)
+* **Shah, R. D., & Peters, J. (2020).** *The hardness of conditional independence testing and the generalised covariance measure.* The Annals of Statistics, 48(3), 1514-1538. [DOI: 10.1214/19-AOS1857](https://doi.org/10.1214/19-AOS1857)
 * **Shalizi, C. R. (2025).** [*Advanced Data Analysis from an Elementary Point of View.*](https://www.stat.cmu.edu/~cshalizi/ADAfaEPoV/ADAfaEPoV.pdf) (Draft of 8 February 2025; chapter and section numbers refer to this version.)
 * **Spirtes, P., Glymour, C., & Scheines, R. (1993).** *Causation, Prediction, and Search.* Lecture Notes in Statistics 81. Springer. [DOI: 10.1007/978-1-4612-2748-9](https://doi.org/10.1007/978-1-4612-2748-9)
 * **Staiger, D., & Stock, J. H. (1997).** *Instrumental variables regression with weak instruments.* Econometrica, 65(3), 557-586. [DOI: 10.2307/2171753](https://doi.org/10.2307/2171753)
