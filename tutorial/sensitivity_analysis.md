@@ -159,10 +159,10 @@ In insurance applications, a natural pre-treatment outcome test arises when eval
 :label: rosenbaum-gamma
 :class: dropdown
 
-In a matched pair $(i, j)$ with similar observed covariates ($X_i \approx X_j$), the sensitivity parameter $\Gamma \geq 1$ bounds the ratio of treatment assignment odds, where each unit's assignment probability $\pi = P(T = 1 \mid X, U)$ depends on **both** the observed covariates $X$ and an **unmeasured** confounder $U$:
+In a matched pair $(i, j)$ with similar observed covariates ($X_i \approx X_j$), the sensitivity parameter $\Gamma \geq 1$ bounds the ratio of treatment assignment odds, where each unit's assignment probability $\pi = \mathbb{P}(T = 1 \mid X, U)$ depends on **both** the observed covariates $X$ and an **unmeasured** confounder $U$:
 
 $$
-\frac{1}{\Gamma} \leq \frac{P(T_i = 1 \mid X_i, U_i) / P(T_i = 0 \mid X_i, U_i)}{P(T_j = 1 \mid X_j, U_j) / P(T_j = 0 \mid X_j, U_j)} \leq \Gamma
+\frac{1}{\Gamma} \leq \frac{\mathbb{P}(T_i = 1 \mid X_i, U_i) / \mathbb{P}(T_i = 0 \mid X_i, U_i)}{\mathbb{P}(T_j = 1 \mid X_j, U_j) / \mathbb{P}(T_j = 0 \mid X_j, U_j)} \leq \Gamma
 $$
 
 Because matching equalises only the observed covariates, the hidden $U_i \neq U_j$ can still drive the odds apart: matched units share $X$ but not $U$, so this ratio departs from $1$ exactly to the extent that an unmeasured confounder influences treatment. When $\Gamma = 1$, treatment assignment is random within matched pairs (no unmeasured confounding). As $\Gamma$ increases, more confounding is allowed.
@@ -229,7 +229,7 @@ The **E-value** ([VanderWeele & Ding, 2017](https://doi.org/10.7326/M16-2607)) p
 The E-value is defined for a **binary outcome** $Y \in \{0, 1\}$. The **observed risk ratio** is the ratio of the probability of the outcome under treatment to the probability under control, conditional on observed covariates $X$:
 
 $$
-\text{RR}_{\text{obs}} = \frac{P(Y = 1 \mid T = 1, X)}{P(Y = 1 \mid T = 0, X)}
+\text{RR}_{\text{obs}} = \frac{\mathbb{P}(Y = 1 \mid T = 1, X)}{\mathbb{P}(Y = 1 \mid T = 0, X)}
 $$
 
 For continuous or count outcomes, $\text{RR}_{\text{obs}}$ is not directly defined; see the note below on converting to an approximate risk ratio scale before applying the formula.
@@ -292,10 +292,10 @@ When parametric assumptions are undesirable, **partial identification** provides
 Under no assumptions beyond bounded outcomes ($Y \in [y_{\min}, y_{\max}]$), the ATE $\tau = \mathbb{E}[Y(1)] - \mathbb{E}[Y(0)]$ is sharply bounded by ([Manski, 1990](https://www.jstor.org/stable/2006592)):
 
 $$
-\tau \geq P(T{=}1)\,\mathbb{E}[Y \mid T{=}1] + P(T{=}0)\,y_{\min} - P(T{=}0)\,\mathbb{E}[Y \mid T{=}0] - P(T{=}1)\,y_{\max}, \text{and}$$
+\tau \geq \mathbb{P}(T{=}1)\,\mathbb{E}[Y \mid T{=}1] + \mathbb{P}(T{=}0)\,y_{\min} - \mathbb{P}(T{=}0)\,\mathbb{E}[Y \mid T{=}0] - \mathbb{P}(T{=}1)\,y_{\max}, \text{and}$$
 
 $$
-\tau \leq P(T{=}1)\,\mathbb{E}[Y \mid T{=}1] + P(T{=}0)\,y_{\max} - P(T{=}0)\,\mathbb{E}[Y \mid T{=}0] - P(T{=}1)\,y_{\min}
+\tau \leq \mathbb{P}(T{=}1)\,\mathbb{E}[Y \mid T{=}1] + \mathbb{P}(T{=}0)\,y_{\max} - \mathbb{P}(T{=}0)\,\mathbb{E}[Y \mid T{=}0] - \mathbb{P}(T{=}1)\,y_{\min}
 $$
 
 Each bound replaces the two unobserved counterfactual means - $\mathbb{E}[Y(1) \mid T{=}0]$ and $\mathbb{E}[Y(0) \mid T{=}1]$ - with their worst-case values $y_{\min}$ or $y_{\max}$, so the interval always has width $y_{\max} - y_{\min}$ and, by construction, contains zero.

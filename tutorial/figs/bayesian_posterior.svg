@@ -19,7 +19,7 @@
 
   <text class="ink-t" x="280" y="24" text-anchor="middle" font-size="15" font-weight="bold">Prior beliefs updated by data give a posterior over the effect</text>
 
-  <!-- Shaded P(tau > 0 | D) region under the posterior -->
+  <!-- Shaded &#8473;(tau > 0 | D) region under the posterior -->
   <path d="M206.7,300 L206.7,251.3 L226.3,209 L245.8,167.6 L265.4,150 L285,167.6 L304.6,209 L324.2,251.3 L343.8,279.7 L363.3,293.4 L383,298.3 L402.5,299.7 Z"
         fill="#7d9f17" opacity="0.16"/>
 
@@ -63,7 +63,7 @@
   </g>
   <text x="265.4" y="296" text-anchor="middle" font-size="11" fill="#378ADD">95% credible interval</text>
 
-  <!-- P(tau>0) annotation -->
-  <text x="430" y="200" text-anchor="middle" font-size="12" font-weight="bold" fill="#7d9f17">P(&#964; &gt; 0 | D)</text>
+  <!-- &#8473;(tau>0) annotation -->
+  <text x="430" y="200" text-anchor="middle" font-size="12" font-weight="bold" fill="#7d9f17">&#8473;(&#964; &gt; 0 | D)</text>
   <text x="430" y="216" text-anchor="middle" font-size="12" fill="#7d9f17">&#8776; 0.93</text>
 </svg>

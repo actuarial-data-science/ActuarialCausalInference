@@ -161,13 +161,13 @@ The connection between the graphical criterion ($d$-separation) and the probabil
 :label: causal-markov
 :class: dropdown
 
-If a DAG $\mathcal{G}$ is a causal model for a distribution $P$, then every variable $X$ is conditionally independent of its non-descendants given its parents:
+If a DAG $\mathcal{G}$ is a causal model for a distribution $\mathbb{P}$, then every variable $X$ is conditionally independent of its non-descendants given its parents:
 
 $$
 X \perp\!\!\!\perp \text{NonDesc}(X) \mid \text{Pa}(X)
 $$
 
-Equivalently: if $X \perp_{\mathcal{G}} Y \mid Z$ ($d$-separation), then $X \perp\!\!\!\perp Y \mid Z$ (conditional independence in $P$).
+Equivalently: if $X \perp_{\mathcal{G}} Y \mid Z$ ($d$-separation), then $X \perp\!\!\!\perp Y \mid Z$ (conditional independence in $\mathbb{P}$).
 ```
 
 The Causal Markov Condition ensures that $d$-separation implies conditional independence ([Verma & Pearl, 1990](https://arxiv.org/abs/1304.1108)). The converse - that every conditional independence in the data corresponds to a $d$-separation in the graph - requires an additional assumption.
@@ -176,9 +176,9 @@ The Causal Markov Condition ensures that $d$-separation implies conditional inde
 :label: faithfulness
 :class: dropdown
 
-A distribution $P$ is **faithful** to a DAG $\mathcal{G}$ if the *only* conditional independencies in $P$ are those entailed by $d$-separation in $\mathcal{G}$.
+A distribution $\mathbb{P}$ is **faithful** to a DAG $\mathcal{G}$ if the *only* conditional independencies in $\mathbb{P}$ are those entailed by $d$-separation in $\mathcal{G}$.
 
-Equivalently: if $X \perp\!\!\!\perp Y \mid Z$ in $P$, then $X \perp_{\mathcal{G}} Y \mid Z$.
+Equivalently: if $X \perp\!\!\!\perp Y \mid Z$ in $\mathbb{P}$, then $X \perp_{\mathcal{G}} Y \mid Z$.
 ```
 
 Together, the Causal Markov Condition and faithfulness give a one-to-one correspondence between $d$-separation statements and conditional independence relations ([Shalizi, 2025, Section 19.3](https://www.stat.cmu.edu/~cshalizi/ADAfaEPoV/ADAfaEPoV.pdf)).

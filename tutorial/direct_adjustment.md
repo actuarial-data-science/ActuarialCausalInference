@@ -8,7 +8,7 @@ Direct-adjustment estimators recover the average treatment effect by explicitly 
 :width: 70%
 :name: fig-dr-dag
 
-Causal structure underlying adjustment-based regression estimators. The covariates $X$ confound the treatment–outcome relationship through the *propensity model* $\pi(X) = P(T = 1 \mid X)$ and the *outcome model* $\mu(t,x) = \mathbb{E}[Y \mid T=t, X=x]$. Doubly robust estimators combine both to estimate the causal effect $\tau$.
+Causal structure underlying adjustment-based regression estimators. The covariates $X$ confound the treatment–outcome relationship through the *propensity model* $\pi(X) = \mathbb{P}(T = 1 \mid X)$ and the *outcome model* $\mu(t,x) = \mathbb{E}[Y \mid T=t, X=x]$. Doubly robust estimators combine both to estimate the causal effect $\tau$.
 ```
 
 ```{note}
@@ -37,7 +37,7 @@ The simplest regression adjustment fits a single outcome model $\hat{\mu}(t, x) 
 G-computation is consistent only if the outcome model is correctly specified. Because a misspecified $\hat{\mu}$ propagates directly into the estimate, it motivates the *doubly robust* estimators that add a second line of defence through the propensity score.
 
 ## Propensity Score Definition
-The **propensity score** $\pi(x) = P(T = 1 \mid X = x)$ - the probability of receiving treatment given the observed covariates $X$, introduced by [Rosenbaum & Rubin (1983)](https://doi.org/10.1093/biomet/70.1.41) and defined in {doc}`concepts` - reduces high-dimensional control variables into a single score in order to achieve covariate balance.
+The **propensity score** $\pi(x) = \mathbb{P}(T = 1 \mid X = x)$ - the probability of receiving treatment given the observed covariates $X$, introduced by [Rosenbaum & Rubin (1983)](https://doi.org/10.1093/biomet/70.1.41) and defined in {doc}`concepts` - reduces high-dimensional control variables into a single score in order to achieve covariate balance.
 
 (overlap)=
 ### Overlap (Common Support)
@@ -64,7 +64,7 @@ Matching focuses on creating "apples-to-apples" comparisons by pairing treated u
 **Outputs** Estimated ATT $\hat{\tau}_{ATT}$
 
 1. **Estimate Propensity Scores**
-	1. Train model $P(T = 1 \mid X)$ (e.g., Logistic Regression) on $D$
+	1. Train model $\mathbb{P}(T = 1 \mid X)$ (e.g., Logistic Regression) on $D$
 	2. Compute $\hat{\pi}(x_i)$ for all individuals $i$ *(Probability of treatment)*
 
 2. **Match Units**
@@ -96,7 +96,7 @@ Weighting uses Inverse Probability Weighting (IPW) to create a "pseudo-populatio
 **Outputs** Estimated ATE $\hat{\tau}_{ATE}$
 
 1. **Estimate Propensity Scores**
-	1. Train model $P(T = 1 \mid X)$ to obtain $\hat{\pi}(x_i)$
+	1. Train model $\mathbb{P}(T = 1 \mid X)$ to obtain $\hat{\pi}(x_i)$
 	2. *Optional:* Clip scores (e.g., $[0.05, 0.95]$) to avoid extreme weights
 
 2. **Calculate IPW Weights**
@@ -143,7 +143,7 @@ $$
 By definition, the conditional expectation of a binary indicator variable $T$ given $X$ is its probability of occurring, which is the propensity score $\pi(X)$:
 
 $$
-\mathbb{E}[T \mid X] = P(T = 1 \mid X) = \pi(X)
+\mathbb{E}[T \mid X] = \mathbb{P}(T = 1 \mid X) = \pi(X)
 $$
 
 Substituting $\pi(X)$ back into our equation:
@@ -282,7 +282,7 @@ $$
 $$
 
 with nuisance parameter $\eta = (\mu, \pi)$, where
-$\mu(t,x) = \mathbb{E}[Y \mid T=t, X=x]$ and $\pi(x) = P(T=1 \mid X=x)$.
+$\mu(t,x) = \mathbb{E}[Y \mid T=t, X=x]$ and $\pi(x) = \mathbb{P}(T=1 \mid X=x)$.
 The score is **Neyman orthogonal** at $(\theta_0, \eta_0)$ if the
 derivative of the expected score with respect to $\eta$, evaluated at the truth,
 vanishes in every direction:

@@ -27,7 +27,7 @@ The actuarial problem this creates is precise: we must build a price that is **p
 **Proxy discrimination** (indirect discrimination) occurs when non-protected covariates $X$ that are correlated with the sensitive attribute $S$ allow the model to implicitly reconstruct $S$, even though $S$ is not used as an input.
 ```
 
-The mechanism is the tower property of conditional expectation: $\mu(X) = \int \mu(X, s) \, \mathrm{d}P(S{=}s \mid X)$. If $X$ and $S$ are dependent, the unawareness price channels information about $S$ through $X$ ([Lindholm et al., 2022](https://www.cambridge.org/core/journals/astin-bulletin-journal-of-the-iaa/article/discriminationfree-insurance-pricing/ED25C4053690E56050F437B8DF2AD117)).
+The mechanism is the tower property of conditional expectation: $\mu(X) = \int \mu(X, s) \, \mathrm{d}\mathbb{P}(S{=}s \mid X)$. If $X$ and $S$ are dependent, the unawareness price channels information about $S$ through $X$ ([Lindholm et al., 2022](https://www.cambridge.org/core/journals/astin-bulletin-journal-of-the-iaa/article/discriminationfree-insurance-pricing/ED25C4053690E56050F437B8DF2AD117)).
 
 Causally, this is cleanest to see on a graph. {numref}`fig-fairness-dag` separates the covariates into a **proxy** $X_1$ that is influenced by the sensitive attribute ($S \to X_1$) and a **legitimate risk factor** $X_2$ that is not. The dependence of the price on $S$ then decomposes into **path-specific effects**: a *direct* effect $S \to Y$ (overt discrimination, blocked by not using $S$) and an *indirect* effect along $S \to X_1 \to Y$ (proxy discrimination, which survives unawareness). The legitimate channel $X_2 \to Y$ is exactly what we want the price to retain. Framing fairness this way - which pathways may transmit $S$'s influence to the price - is what ties the rest of this chapter to the causal machinery of {doc}`graphical_models` and {doc}`diagnostics_debiasing`: the discrimination-free price below is the estimand that keeps the $X_2 \to Y$ path while cutting the $S \to X_1 \to Y$ path.
 
@@ -56,10 +56,10 @@ Unawareness is not sufficient - it does not prevent proxy discrimination.
 The **discrimination-free price** ([Lindholm et al., 2022](https://www.cambridge.org/core/journals/astin-bulletin-journal-of-the-iaa/article/discriminationfree-insurance-pricing/ED25C4053690E56050F437B8DF2AD117)) averages the best-estimate price over the *marginal* population distribution of the sensitive attribute, severing its link with the covariates:
 
 $$
-\mu^{\mathrm{df}}(x) = \int \mu(x, s) \, \mathrm{d}P(s), \qquad \mu(x, s) = \mathbb{E}[Y \mid X = x, S = s].
+\mu^{\mathrm{df}}(x) = \int \mu(x, s) \, \mathrm{d}\mathbb{P}(s), \qquad \mu(x, s) = \mathbb{E}[Y \mid X = x, S = s].
 $$
 
-Because $S$ is integrated against its marginal $P(s)$ rather than its conditional $P(s \mid x)$, the resulting price removes both the direct and the proxy (indirect) dependence on $S$ while remaining a genuine function of the risk covariates $X$.
+Because $S$ is integrated against its marginal $\mathbb{P}(s)$ rather than its conditional $\mathbb{P}(s \mid x)$, the resulting price removes both the direct and the proxy (indirect) dependence on $S$ while remaining a genuine function of the risk covariates $X$.
 ```
 
 ```{prf:remark} When unawareness is already discrimination-free
@@ -69,7 +69,7 @@ Because $S$ is integrated against its marginal $P(s)$ rather than its conditiona
 If the outcome does not depend on $S$ given $X$ - that is,
 
 $$
-P(Y \leq y \mid X, S) = P(Y \leq y \mid X) \quad \text{for all } y
+\mathbb{P}(Y \leq y \mid X, S) = \mathbb{P}(Y \leq y \mid X) \quad \text{for all } y
 $$
 
 - then $\mu(x, s)$ does not vary with $s$, and the discrimination-free price {prf:ref}`discrimination-free-pricing` coincides with the plain best-estimate (unawareness) price $\mu(x)$. This condition is a property of the *data-generating process*, not a definition of fairness: when it fails, $\mu^{\mathrm{df}}$ still removes the dependence on $S$, whereas the unawareness price channels it through $X$.
@@ -94,11 +94,11 @@ The causal question posed is:
 
 > *Given that a policyholder has non-protected characteristics $X = x$, what is the expected claim after removing all causal influence - direct and indirect - of $S$ on $Y$?*
 
-Crucially, the intervention used to answer this question is **not** $do(S = s')$ (changing the sensitive attribute), but rather $do(X = x)$ - **fixing the non-protected covariates to their observed value externally**. This cuts the causal edge $S \to X$ in the DAG: in the resulting mutilated graph, $X$ is no longer influenced by $S$, so $S$ and $X$ become statistically independent. The sensitive attribute $S$ remains free to vary according to its population marginal $P(S)$.
+Crucially, the intervention used to answer this question is **not** $do(S = s')$ (changing the sensitive attribute), but rather $do(X = x)$ - **fixing the non-protected covariates to their observed value externally**. This cuts the causal edge $S \to X$ in the DAG: in the resulting mutilated graph, $X$ is no longer influenced by $S$, so $S$ and $X$ become statistically independent. The sensitive attribute $S$ remains free to vary according to its population marginal $\mathbb{P}(S)$.
 
 Applying the **truncated factorisation formula** to the mutilated graph then yields ([Proposition 15 of Lindholm et al.](https://www.cambridge.org/core/journals/astin-bulletin-journal-of-the-iaa/article/discriminationfree-insurance-pricing/ED25C4053690E56050F437B8DF2AD117)):
 
-$$E\bigl[Y \mid do(X{=}x)\bigr] = \int E[Y \mid X{=}x,\, S{=}s] \, \mathrm{d}P(S{=}s) = \mu^{\mathrm{df}}(x),$$
+$$E\bigl[Y \mid do(X{=}x)\bigr] = \int E[Y \mid X{=}x,\, S{=}s] \, \mathrm{d}\mathbb{P}(S{=}s) = \mu^{\mathrm{df}}(x),$$
 
 which is precisely the discrimination-free price. Causally, $\mu^{\mathrm{df}}$ is the expected claim *in the world where observing $X = x$ conveys no information about $S$* - because $X$ was set by external intervention rather than generated by $S$.
 
@@ -161,7 +161,7 @@ The **weakest** criterion is {prf:ref}`fairness-unawareness` (group unawareness)
 A decision satisfies **demographic parity** if the flag is independent of the protected attribute,
 
 $$
-\hat{Y} \perp\!\!\!\perp S \quad\Longleftrightarrow\quad P(\hat{Y}{=}1 \mid S{=}s) \text{ is equal for all } s,
+\hat{Y} \perp\!\!\!\perp S \quad\Longleftrightarrow\quad \mathbb{P}(\hat{Y}{=}1 \mid S{=}s) \text{ is equal for all } s,
 $$
 
 i.e. each group is flagged at the same rate ([Dwork et al., 2012](https://arxiv.org/abs/1104.3913)).
@@ -176,7 +176,7 @@ i.e. each group is flagged at the same rate ([Dwork et al., 2012](https://arxiv.
 A decision satisfies **equal opportunity** if the true-positive rate is equal across groups,
 
 $$
-\hat{Y} \perp\!\!\!\perp S \mid Y{=}1 \quad\Longleftrightarrow\quad P(\hat{Y}{=}1 \mid Y{=}1, S{=}s) \text{ is equal for all } s,
+\hat{Y} \perp\!\!\!\perp S \mid Y{=}1 \quad\Longleftrightarrow\quad \mathbb{P}(\hat{Y}{=}1 \mid Y{=}1, S{=}s) \text{ is equal for all } s,
 $$
 
 so genuinely high-cost risks are caught at the same rate in every group ([Hardt et al., 2016](https://arxiv.org/abs/1610.02413)). Requiring equality of *both* the true- and false-positive rates is the stronger **equalised odds** criterion.
@@ -191,7 +191,7 @@ so genuinely high-cost risks are caught at the same rate in every group ([Hardt 
 A decision satisfies **equal accuracy** (overall accuracy equality) if it is correct equally often in each group,
 
 $$
-P(\hat{Y}{=}Y \mid S{=}s) \text{ is equal for all } s
+\mathbb{P}(\hat{Y}{=}Y \mid S{=}s) \text{ is equal for all } s
 $$
 
 ([Berk et al., 2021](https://doi.org/10.1177/0049124118782533)).

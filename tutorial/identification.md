@@ -2,7 +2,7 @@
 
 Before any causal effect can be *estimated* from data, it must first be **identified** - expressed purely in terms of the observed data distribution under a set of explicit, structural assumptions. Identification is the bridge between a **causal estimand**, defined through potential outcomes (e.g. $\mathbb{E}[Y(1) - Y(0)]$), and a **statistical estimand**, a quantity computable from the observed dataset $D = \{(X_i, T_i, Y_i)\}_{i=1}^{n}$.
 
-This chapter develops the identification toolkit in three steps, using the notation established in {doc}`concepts`: covariates $X$, treatment $T$, outcome $Y$, confounders, and the propensity score $\pi(x) = P(T=1 \mid X=x)$.
+This chapter develops the identification toolkit in three steps, using the notation established in {doc}`concepts`: covariates $X$, treatment $T$, outcome $Y$, confounders, and the propensity score $\pi(x) = \mathbb{P}(T=1 \mid X=x)$.
 
 ## Assumptions for Achieving Identifiability
 

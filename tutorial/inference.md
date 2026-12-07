@@ -7,7 +7,7 @@ With the identification assumptions ({prf:ref}`consistency`, {prf:ref}`sutva`, {
 Identification tells us *what* to estimate - it equates a causal estimand with a statistical estimand:
 
 $$
-\underbrace{\mathbb{E}[Y(t)]}_{\text{causal}} = \underbrace{\sum_x \mathbb{E}[Y \mid T=t, X=x] \, P(X=x)}_{\text{statistical (adjustment formula)}}
+\underbrace{\mathbb{E}[Y(t)]}_{\text{causal}} = \underbrace{\sum_x \mathbb{E}[Y \mid T=t, X=x] \, \mathbb{P}(X=x)}_{\text{statistical (adjustment formula)}}
 $$
 
 Estimation tells us *how* to compute this quantity from a finite sample. The choice of estimator involves trade-offs between bias, variance, robustness to model misspecification, and the type of treatment effect being targeted.

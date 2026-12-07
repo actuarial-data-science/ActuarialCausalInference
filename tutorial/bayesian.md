@@ -55,7 +55,7 @@ $$
 
 ## Bayesian Propensity Score Methods
 
-The propensity score $\pi(x) = P(T=1 \mid X=x)$ can also be estimated within a Bayesian framework, yielding a posterior distribution over the propensity scores and propagating this uncertainty into the causal estimate.
+The propensity score $\pi(x) = \mathbb{P}(T=1 \mid X=x)$ can also be estimated within a Bayesian framework, yielding a posterior distribution over the propensity scores and propagating this uncertainty into the causal estimate.
 
 ```{prf:definition} Bayesian Propensity Score
 :label: bayesian-propensity
@@ -138,21 +138,21 @@ Bayesian causal inference outputs a **posterior distribution** over the estimand
 | $\mathbb{E}[\tau \mid D]$ | Posterior mean ATE |
 | $\text{Var}[\tau \mid D]$ | Posterior variance (uncertainty) |
 | 95% credible interval | $[\tau_{0.025}, \tau_{0.975}]$ from the posterior |
-| $P(\tau > 0 \mid D)$ | Posterior probability that treatment is beneficial |
+| $\mathbb{P}(\tau > 0 \mid D)$ | Posterior probability that treatment is beneficial |
 
-The posterior probability $P(\tau(x) > 0 \mid D)$ is particularly useful for **decision-making**: it directly quantifies the probability that the treatment is beneficial for a given subgroup, which is more interpretable for actuarial applications than a p-value.
+The posterior probability $\mathbb{P}(\tau(x) > 0 \mid D)$ is particularly useful for **decision-making**: it directly quantifies the probability that the treatment is beneficial for a given subgroup, which is more interpretable for actuarial applications than a p-value.
 
 ```{admonition} Actuarial example: deciding on a care-management rollout
 :class: tip
 
-Suppose a health insurer pilots a care-management programme and models its effect on next-year claim cost with BCF. For a candidate policyholder segment $x$ the output is not a single number but a posterior $p(\tau(x) \mid D)$. Two summaries drive the decision: the posterior mean saving $\mathbb{E}[\tau(x) \mid D]$ feeds the expected-cost calculation, while $P(\tau(x) < 0 \mid D)$ - the posterior probability that the programme actually lowers cost - is the natural input to a rollout rule ("enrol the segment only if we are at least 90% sure the effect is beneficial *and* the expected saving exceeds the programme cost"). A weakly informative prior that shrinks $\tau$ towards zero guards against over-enthusiastic rollout on thin data - precisely the small segments where a frequentist point estimate would be noisiest. The same posterior supports a loss-function view: choose the action minimising posterior expected cost rather than acting on a point estimate.
+Suppose a health insurer pilots a care-management programme and models its effect on next-year claim cost with BCF. For a candidate policyholder segment $x$ the output is not a single number but a posterior $p(\tau(x) \mid D)$. Two summaries drive the decision: the posterior mean saving $\mathbb{E}[\tau(x) \mid D]$ feeds the expected-cost calculation, while $\mathbb{P}(\tau(x) < 0 \mid D)$ - the posterior probability that the programme actually lowers cost - is the natural input to a rollout rule ("enrol the segment only if we are at least 90% sure the effect is beneficial *and* the expected saving exceeds the programme cost"). A weakly informative prior that shrinks $\tau$ towards zero guards against over-enthusiastic rollout on thin data - precisely the small segments where a frequentist point estimate would be noisiest. The same posterior supports a loss-function view: choose the action minimising posterior expected cost rather than acting on a point estimate.
 ```
 
 ```{figure} figs/bayesian_posterior.svg
 :width: 80%
 :name: fig-bayesian-posterior
 
-From prior to posterior. A weakly informative *prior* $p(\tau)$ encodes the belief that the effect is plausibly small and centred near zero. After conditioning on the data $D$, the *posterior* $p(\tau \mid D)$ is narrower and shifted, summarising everything we know about the effect. Unlike a frequentist point estimate, it yields the posterior mean $\mathbb{E}[\tau \mid D]$, a 95% *credible* interval (a direct probability statement about $\tau$), and the decision-relevant posterior probability $P(\tau > 0 \mid D)$ - the shaded mass to the right of zero.
+From prior to posterior. A weakly informative *prior* $p(\tau)$ encodes the belief that the effect is plausibly small and centred near zero. After conditioning on the data $D$, the *posterior* $p(\tau \mid D)$ is narrower and shifted, summarising everything we know about the effect. Unlike a frequentist point estimate, it yields the posterior mean $\mathbb{E}[\tau \mid D]$, a 95% *credible* interval (a direct probability statement about $\tau$), and the decision-relevant posterior probability $\mathbb{P}(\tau > 0 \mid D)$ - the shaded mass to the right of zero.
 ```
 
 ## Comparison with Frequentist Approaches

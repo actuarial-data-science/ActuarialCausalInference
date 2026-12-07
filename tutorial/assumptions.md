@@ -14,7 +14,7 @@ $$
 $$
 
 $$
-0 < P(T = 1 \mid X) < 1,
+0 < \mathbb{P}(T = 1 \mid X) < 1,
 $$
 
 Conditioning on $X$ then renders the treatment assignment mechanism analogous to that of a randomised controlled trial. More explanation in [Hernán & Robins (2020, Chs. 2-3)](https://www.hsph.harvard.edu/miguel-hernan/causal-inference-book/) and in [Neal (2020)](https://www.bradyneal.com/Introduction_to_Causal_Inference-Aug27_2020-Neal.pdf). See also [Oxford: Causal Assumptions](https://www.stats.ox.ac.uk/~evans/APTS/causassmp.html) for a formal treatment.
@@ -58,13 +58,13 @@ SUTVA is often treated as binary - satisfied or violated - but the literature di
 :class: dropdown
 
 $$
-0 < P(T = 1 \mid X = x) < 1 \quad \text{with probability } 1
+0 < \mathbb{P}(T = 1 \mid X = x) < 1 \quad \text{with probability } 1
 $$
 
 or more strictly (strict positivity):
 
 $$
-\varepsilon < P(T = 1 \mid X = x) < 1 - \varepsilon \quad \text{with probability } 1, \text{ for some } \varepsilon > 0
+\varepsilon < \mathbb{P}(T = 1 \mid X = x) < 1 - \varepsilon \quad \text{with probability } 1, \text{ for some } \varepsilon > 0
 $$
 ```
 
@@ -97,7 +97,7 @@ Three nested versions of exchangeability are commonly written down, in *decreasi
 Joint independence of the *pair* implies each marginal, but the converse fails in general (two variables can each be independent of $T$ yet not *jointly* independent of it); likewise the marginal form implies mean exchangeability but not conversely. The three levels identify different targets:
 
 - **Mean exchangeability (weakest) is all that the ATE requires**, $\mathbb{E}[Y(1)] - \mathbb{E}[Y(0)]$ - and likewise the CATE $\tau(x)$ - because these depend only on the per-arm outcome *means*.
-- **The marginal form** additionally identifies the full marginal outcome *distributions* $P(Y(t) \mid X)$, and hence quantile treatment effects.
+- **The marginal form** additionally identifies the full marginal outcome *distributions* $\mathbb{P}(Y(t) \mid X)$, and hence quantile treatment effects.
 - **The full joint form** is needed only for functionals of the *joint* law of $(Y(1), Y(0))$ - the distribution of individual treatment effects, the treated/untreated outcome correlation, or the proportion who benefit.
 
 They should therefore be ranked **full $\succ$ marginal $\succ$ mean**, and only the level actually required for the target estimand need be invoked. The joint form is stated above because it is the classical strong-ignorability condition.
@@ -113,7 +113,7 @@ Rather than treating exchangeability as a binary "true or false" property, it is
 
 **Detecting violations:** Exchangeability **cannot be directly tested** because it concerns unobserved confounders by definition. However, indirect evidence includes: (1) **sensitivity analysis** - computing E-values or applying the method of [Cinelli & Hazlett (2020)](https://doi.org/10.1111/rssb.12348) to assess how strong an unmeasured confounder would need to be to explain away the effect; (2) **negative control outcomes** - outcomes known to be unaffected by $T$ that should show zero effect if exchangeability holds; (3) **placebo/falsification tests** - applying the estimator to subgroups where no effect is expected. Persistent sensitivity of results to small unmeasured confounders signals concern.
 
-By exchangeability ({prf:ref}`exchangeability`), consistency ({prf:ref}`consistency`), and positivity ({prf:ref}`positivity`), the estimation of the average (causal) treatment effect can be done based on observed data; positivity guarantees that the conditional mean $\mathbb{E}[Y \mid X=x, T=t]$ is well-defined ($P(T=t \mid X=x) > 0$) over the covariate region we marginalise across, and only **mean** exchangeability (the weakest form above) is actually required. At the level of a fixed covariate profile $X=x$,
+By exchangeability ({prf:ref}`exchangeability`), consistency ({prf:ref}`consistency`), and positivity ({prf:ref}`positivity`), the estimation of the average (causal) treatment effect can be done based on observed data; positivity guarantees that the conditional mean $\mathbb{E}[Y \mid X=x, T=t]$ is well-defined ($\mathbb{P}(T=t \mid X=x) > 0$) over the covariate region we marginalise across, and only **mean** exchangeability (the weakest form above) is actually required. At the level of a fixed covariate profile $X=x$,
 
 $$
 \mathbb{E}[Y(t) \mid X=x] 

@@ -19,7 +19,7 @@ Each strategy trades on a different identifying assumption. The choice is dictat
 When the observed covariates $X$ satisfy the Backdoor Criterion ({prf:ref}`backdoor-criterion`), the causal effect is identified by the adjustment formula
 
 $$
-P(Y \mid \text{do}(T=t)) = \sum_{x} P(Y \mid T=t, X=x)\, P(X=x).
+\mathbb{P}(Y \mid \text{do}(T=t)) = \sum_{x} \mathbb{P}(Y \mid T=t, X=x)\, \mathbb{P}(X=x).
 $$
 
 This is the workhorse identification strategy and underpins propensity-score and regression-based estimators in {doc}`inference`.
@@ -40,11 +40,11 @@ A set of variables $Z$ satisfies the **backdoor criterion** relative to the orde
 If $Z$ satisfies the backdoor criterion, then the causal effect of $T$ on $Y$ is identifiable and given by the **adjustment formula**:
 
 $$
-P(Y \mid \text{do}(T=t)) = \sum_{z} P(Y \mid T=t, Z=z) \, P(Z=z)
+\mathbb{P}(Y \mid \text{do}(T=t)) = \sum_{z} \mathbb{P}(Y \mid T=t, Z=z) \, \mathbb{P}(Z=z)
 $$
 ```
 
-The adjustment formula converts the interventional distribution $P(Y \mid \text{do}(T=t))$ into a quantity computable from observational data. This is precisely the bridge between causal and statistical estimands discussed in {prf:ref}`exchangeability` ([Rosenbaum & Rubin, 1983](https://doi.org/10.1093/biomet/70.1.41)).
+The adjustment formula converts the interventional distribution $\mathbb{P}(Y \mid \text{do}(T=t))$ into a quantity computable from observational data. This is precisely the bridge between causal and statistical estimands discussed in {prf:ref}`exchangeability` ([Rosenbaum & Rubin, 1983](https://doi.org/10.1093/biomet/70.1.41)).
 
 ```{prf:algorithm} Backdoor Criterion Check
 :label: backdoor-algorithm
@@ -95,7 +95,7 @@ A set of variables $M$ satisfies the **frontdoor criterion** relative to $(T, Y)
 If $M$ satisfies the frontdoor criterion, the causal effect is identified by:
 
 $$
-P(Y \mid \text{do}(T=t)) = \sum_{m} P(M=m \mid T=t) \sum_{t'} P(Y \mid T=t', M=m) \, P(T=t')
+\mathbb{P}(Y \mid \text{do}(T=t)) = \sum_{m} \mathbb{P}(M=m \mid T=t) \sum_{t'} \mathbb{P}(Y \mid T=t', M=m) \, \mathbb{P}(T=t')
 $$
 ```
 
