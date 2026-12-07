@@ -2,6 +2,8 @@
 
 With the identification assumptions ({prf:ref}`consistency`, {prf:ref}`sutva`, {prf:ref}`positivity`, {prf:ref}`exchangeability`) established and the correct adjustment set identified via graphical models ({prf:ref}`backdoor-criterion`), we can now turn to **estimation**: computing causal effects from observed data $D = \{(X_i, T_i, Y_i)\}_{i=1}^{n}$.
 
+The main targets are the average treatment effect (ATE), conditional average treatment effect (CATE), and average treatment effect on the treated (ATT); for instrumental-variable designs, we also cover the local average treatment effect (LATE) among compliers.
+
 ## From Identification to Estimation
 
 Identification tells us *what* to estimate - it equates a causal estimand with a statistical estimand:
