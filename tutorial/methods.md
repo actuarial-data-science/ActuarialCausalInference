@@ -208,6 +208,7 @@ Causal discovery from observational data has fundamental limitations:
 - It requires **faithfulness**, which can be violated when causal effects cancel.
 - It assumes **no latent confounders** (for the basic SGS/PC algorithms; extensions like FCI handle latent variables).
 - Statistical tests for conditional independence have limited power in finite samples, especially with many conditioning variables.
+- Treat a learned graph as exploratory: check edge stability across bootstrap resamples and sensitivity to CI-test choice, conditioning-set limits, and background assumptions. Stability is a robustness check, not proof that the graph is correct.
 ```
 
 ## Instrumental Variables
