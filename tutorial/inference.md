@@ -42,6 +42,8 @@ The main causal estimands targeted in this tutorial are:
 
 Different estimation methods target different estimands. The table below maps methods to their primary targets.
 
+**Augmented inverse probability weighting (AIPW)** is a doubly robust estimator; **targeted maximum likelihood estimation (TMLE)** is a targeted plug-in alternative; and **Double Machine Learning (DML)** uses orthogonal scores to reduce sensitivity to nuisance-model errors. See {doc}`direct_adjustment` for details.
+
 ## Estimation Methods Overview
 
 | Method | Primary Estimand | Key Idea | Chapter |
