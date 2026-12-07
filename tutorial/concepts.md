@@ -36,7 +36,7 @@ The two languages are formally equivalent at the level of structural causal mode
 
 A **treatment** (or intervention) is the variable whose causal effect we want to study. We denote it $T$.
 
-In the simplest **binary** setting, $T \in \{0, 1\}$, where $T=1$ indicates that the unit received the active treatment and $T=0$ indicates control (no treatment, placebo, or standard of care). The framework generalises to **multi-valued** ($T \in \{0,1,\dots,K\}$) and **continuous** treatments ($T \in \mathbb{R}$), though most of this tutorial focuses on the binary case.
+In the simplest **binary** setting, $T$ takes values in $\{0, 1\}$, where $T=1$ indicates that the unit received the active treatment and $T=0$ indicates control (no treatment, placebo, or standard of care). The framework generalises to **multi-valued** ($T \in \{0,1,\dots,K\}$) and **continuous** treatments ($T \in \mathbb{R}$), though most of this tutorial focuses on the binary case.
 
 A treatment must be a **well-defined intervention**: something that could, at least in principle, be manipulated or assigned to a unit. This is sometimes called the *"no causation without manipulation"* principle ([Rubin, 1974](https://doi.org/10.1037/h0037350); [Angrist & Pischke, 2015](https://doi.org/10.2307/j.ctt5vhbqm)). Vague or immutable attributes (e.g. "being older" or "being male") are problematic because it is unclear what it would mean to intervene on them, making the potential outcomes ill-defined.
 
