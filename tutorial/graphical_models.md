@@ -17,6 +17,8 @@ A **directed acyclic graph** $\mathcal{G} = (V, E)$ consists of:
 subject to the constraint that there are **no directed cycles**: there is no sequence $V_{i_1} \rightarrow V_{i_2} \rightarrow \cdots \rightarrow V_{i_k} \rightarrow V_{i_1}$.
 ```
 
+A **structural causal model (SCM)** associates each variable $V_i$ with a structural equation $V_i = f_i(\mathrm{Pa}(V_i), U_i)$, where $\mathrm{Pa}(V_i)$ are its parents in the DAG and $U_i$ represents exogenous influences. The DAG encodes which variables enter each equation; the functions specify how they combine.
+
 The acyclicity constraint reflects the assumption that causes precede their effects - no variable can be its own cause through any chain of intermediate variables ([Shalizi, 2025, Section 18.2](https://www.stat.cmu.edu/~cshalizi/ADAfaEPoV/ADAfaEPoV.pdf)).
 
 ### Graph Terminology
