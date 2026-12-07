@@ -39,7 +39,7 @@ Given a DAG $\mathcal{G} = (V, E)$ and a node $X \in V$:
 :width: 80%
 :name: fig-graph-family
 
-Graph terminology: relative to the node of interest $X$, the node $Z$ is a parent, $W$ a child, and $Y$ a descendant.
+Graph terminology: relative to the node of interest $X$, $A$ is an ancestor (but not a direct parent), $Z$ is a parent (and also an ancestor), $W$ a child, and $Y$ a descendant.
 ```
 
 A **path** between two nodes is any sequence of edges connecting them, regardless of direction. A **directed path** follows the arrow directions. A **causal path** from $T$ to $Y$ is a directed path $T \rightarrow \cdots \rightarrow Y$.

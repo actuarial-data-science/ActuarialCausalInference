@@ -19,27 +19,33 @@
     </marker>
   </defs>
 
+  <!-- A (Ancestor) -->
+  <circle cx="64" cy="110" r="32" fill="#eef1f4" stroke="#9aa4af" stroke-width="2"/>
+  <text x="64" y="116" text-anchor="middle" font-size="20" fill="#3a4149">A</text>
+  <text class="muted" x="64" y="166" text-anchor="middle" font-size="12">ancestor of X</text>
+
   <!-- Z (Parent) -->
-  <circle cx="80" cy="110" r="32" fill="#eef1f4" stroke="#9aa4af" stroke-width="2"/>
-  <text x="80" y="116" text-anchor="middle" font-size="20" fill="#3a4149">Z</text>
-  <text class="muted" x="80" y="166" text-anchor="middle" font-size="12">parent</text>
+  <circle cx="192" cy="110" r="32" fill="#eef1f4" stroke="#9aa4af" stroke-width="2"/>
+  <text x="192" y="116" text-anchor="middle" font-size="20" fill="#3a4149">Z</text>
+  <text class="muted" x="192" y="166" text-anchor="middle" font-size="12">parent</text>
 
   <!-- X (focus) -->
-  <circle cx="240" cy="110" r="32" fill="#eaf2fb" stroke="#4a90d9" stroke-width="2"/>
-  <text x="240" y="116" text-anchor="middle" font-size="20" fill="#1f5fa0">X</text>
-  <text class="muted" x="240" y="166" text-anchor="middle" font-size="12">node of interest</text>
+  <circle cx="320" cy="110" r="32" fill="#eaf2fb" stroke="#4a90d9" stroke-width="2"/>
+  <text x="320" y="116" text-anchor="middle" font-size="20" fill="#1f5fa0">X</text>
+  <text class="muted" x="320" y="166" text-anchor="middle" font-size="12">node of interest</text>
 
   <!-- W (Child) -->
-  <circle cx="400" cy="110" r="32" fill="#eef1f4" stroke="#9aa4af" stroke-width="2"/>
-  <text x="400" y="116" text-anchor="middle" font-size="20" fill="#3a4149">W</text>
-  <text class="muted" x="400" y="166" text-anchor="middle" font-size="12">child</text>
+  <circle cx="448" cy="110" r="32" fill="#eef1f4" stroke="#9aa4af" stroke-width="2"/>
+  <text x="448" y="116" text-anchor="middle" font-size="20" fill="#3a4149">W</text>
+  <text class="muted" x="448" y="166" text-anchor="middle" font-size="12">child</text>
 
   <!-- Y (Descendant) -->
-  <circle cx="560" cy="110" r="32" fill="#eef1f4" stroke="#9aa4af" stroke-width="2"/>
-  <text x="560" y="116" text-anchor="middle" font-size="20" fill="#3a4149">Y</text>
-  <text class="muted" x="560" y="166" text-anchor="middle" font-size="12">descendant of X</text>
+  <circle cx="576" cy="110" r="32" fill="#eef1f4" stroke="#9aa4af" stroke-width="2"/>
+  <text x="576" y="116" text-anchor="middle" font-size="20" fill="#3a4149">Y</text>
+  <text class="muted" x="576" y="166" text-anchor="middle" font-size="12">descendant of X</text>
 
-  <line class="ink-l" x1="112" y1="110" x2="206" y2="110" stroke-width="2" marker-end="url(#arFam)"/>
-  <line class="ink-l" x1="272" y1="110" x2="366" y2="110" stroke-width="2" marker-end="url(#arFam)"/>
-  <line class="ink-l" x1="432" y1="110" x2="526" y2="110" stroke-width="2" marker-end="url(#arFam)"/>
+  <line class="ink-l" x1="96" y1="110" x2="158" y2="110" stroke-width="2" marker-end="url(#arFam)"/>
+  <line class="ink-l" x1="224" y1="110" x2="286" y2="110" stroke-width="2" marker-end="url(#arFam)"/>
+  <line class="ink-l" x1="352" y1="110" x2="414" y2="110" stroke-width="2" marker-end="url(#arFam)"/>
+  <line class="ink-l" x1="480" y1="110" x2="542" y2="110" stroke-width="2" marker-end="url(#arFam)"/>
 </svg>
