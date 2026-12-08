@@ -26,7 +26,7 @@ The **structural / graphical tradition** traces back to the path analysis of [Wr
 :width: 95%
 :name: fig-two-traditions
 
-The two pillars of causal inference. The potential outcomes framework (left) reasons about unit-level counterfactuals and the treatment effect $\tau = Y(1) - Y(0)$, i.e., the difference in outcomes for a treatment $T=1$ versus no treatment $T=0$; structural causal models (right) reason about the graph of causal mechanisms. The two approaches overlap and are used together throughout this tutorial.
+The two pillars of causal inference. The potential outcomes framework (left) reasons about unit-level counterfactuals and the individual treatment effect $\tau_i = Y_i(1) - Y_i(0)$, i.e., the difference in outcomes for a treatment $T=1$ versus no treatment $T=0$; structural causal models (right) reason about the graph of causal mechanisms. The two approaches overlap and are used together throughout this tutorial.
 ```
 
 The two languages overlap at the level of structural causal models: structural causal models can represent potential outcomes, while DAGs make causal relationships and intervention assumptions explicit ([Pearl, 2009](https://doi.org/10.1017/CBO9780511803161); [Richardson & Robins, 2014](https://doi.org/10.1214/14-STS485)). A list of reduced-form ignorability assumptions does not automatically pin down a unique DAG. We use **potential outcomes** to define estimands (Chapter {doc}`assumptions`) and **DAGs** to reason about which variables to adjust for (Chapter {doc}`graphical_models`).
@@ -122,14 +122,14 @@ This is why **sensitivity analysis** is not optional but a core part of any cred
 
 
 ### Notation
-Throughout this tutorial we adopt the following conventions. Let $D = \{(X_i, T_i, Y_i)\}_{i=1}^{n}$ denote the observed dataset, where for each unit $i$:
+Throughout this tutorial we adopt the following conventions. The symbols $X$, $T$, $Y$, and $Y(t)$ denote random variables for a unit drawn from the population. Let $D = \{(X_i, T_i, Y_i)\}_{i=1}^{n}$ denote the observed dataset; by convention, its entries use the same symbols for the realised covariates, treatment, and outcome of each unit $i$. The functions and estimands in the table are not random variables.
 
 | Symbol | Meaning |
 |--------|---------|
-| $X$ | Observed covariates (patient/policyholder characteristics) |
-| $T$ | Treatment assignment ($T \in \{0,1\}$ in the binary case) |
-| $Y$ | Observed outcome |
-| $Y(1), Y(0)$ | Potential outcomes under treatment and control |
+| $X$ | Random vector of observed covariates (patient/policyholder characteristics) |
+| $T$ | Treatment assignment random variable (takes values in $\{0,1\}$ in the binary case) |
+| $Y$ | Observed outcome random variable |
+| $Y(1), Y(0)$ | Potential outcome random variables under treatment and control |
 | $F$ | Fork / confounder (common cause affecting both $T$ and $Y$) |
 | $C$ | Collider (common effect of two or more variables) |
 | $M$ | Mediator (variable on the causal path from $T$ to $Y$) |
