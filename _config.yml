@@ -48,6 +48,7 @@ exclude_patterns:
   - application/sensitivity_analysis.ipynb
   - application/susceptible_subpopulation.ipynb
   - tutorial/treatment_effects.ipynb
+  - tutorial/fairness.md
 
 sphinx:
   extra_extensions:
