@@ -26,10 +26,10 @@ The **structural / graphical tradition** traces back to the path analysis of [Wr
 :width: 95%
 :name: fig-two-traditions
 
-The two pillars of causal inference. The potential outcomes framework (left) reasons about unit-level counterfactuals and the treatment effect $\tau = Y(1) - Y(0)$, i.e., the difference in outcomes for a treatment $T=1$ versus no treatment $T=0$; structural causal models (right) reason about the graph of causal mechanisms. The two are formally equivalent and used together throughout this tutorial.
+The two pillars of causal inference. The potential outcomes framework (left) reasons about unit-level counterfactuals and the treatment effect $\tau = Y(1) - Y(0)$, i.e., the difference in outcomes for a treatment $T=1$ versus no treatment $T=0$; structural causal models (right) reason about the graph of causal mechanisms. The two approaches overlap and are used together throughout this tutorial.
 ```
 
-The two languages are formally equivalent at the level of structural causal models: every SCM generates a consistent set of distributions over potential outcomes, and every potential outcomes model satisfying consistency and SUTVA can be represented as an SCM ([Pearl, 2009](https://doi.org/10.1017/CBO9780511803161); [Richardson & Robins, 2014](https://doi.org/10.1214/14-STS485)). Note that this equivalence holds at the level of full structural models - a list of reduced-form ignorability assumptions does not automatically pin down a unique DAG. We use **potential outcomes** to define estimands (Chapter {doc}`assumptions`) and **DAGs** to reason about which variables to adjust for (Chapter {doc}`graphical_models`).
+The two languages overlap at the level of structural causal models: structural causal models can represent potential outcomes, while DAGs make causal relationships and intervention assumptions explicit ([Pearl, 2009](https://doi.org/10.1017/CBO9780511803161); [Richardson & Robins, 2014](https://doi.org/10.1214/14-STS485)). A list of reduced-form ignorability assumptions does not automatically pin down a unique DAG. We use **potential outcomes** to define estimands (Chapter {doc}`assumptions`) and **DAGs** to reason about which variables to adjust for (Chapter {doc}`graphical_models`).
 
 
 ### Treatments
