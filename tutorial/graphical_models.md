@@ -10,7 +10,7 @@ A causal diagram is a graph where **nodes** represent random variables and **dir
 :label: dag
 :class: dropdown
 
-A **directed acyclic graph** $\mathcal{G} = (V, E)$ consists of:
+A **directed acyclic graph** $G = (V, E)$ consists of:
 - a finite set of **vertices** (nodes) $V = \{V_1, V_2, \dots, V_p\}$, each representing a random variable,
 - a set of **directed edges** $E \subseteq V \times V$, where $(V_i, V_j) \in E$ is drawn as $V_i \rightarrow V_j$,
 
@@ -27,7 +27,7 @@ The acyclicity constraint reflects the assumption that causes precede their effe
 :label: graph-family
 :class: dropdown
 
-Given a DAG $\mathcal{G} = (V, E)$ and a node $X \in V$:
+Given a DAG $G = (V, E)$ and a node $X \in V$:
 
 - **Parents** of $X$: $\text{Pa}(X) = \{Z \in V : Z \rightarrow X \in E\}$
 - **Children** of $X$: $\text{Ch}(X) = \{Z \in V : X \rightarrow Z \in E\}$
@@ -148,7 +148,7 @@ A path $p$ between nodes $X$ and $Y$ in a DAG is **blocked** by a set of nodes $
 :label: d-separation-def
 :class: dropdown
 
-Two nodes $X$ and $Y$ are **$d$-separated** by a set $Z$ in a DAG $\mathcal{G}$, written $X \perp_{\mathcal{G}} Y \mid Z$, if **every** path between $X$ and $Y$ is blocked by $Z$.
+Two nodes $X$ and $Y$ are **$d$-separated** by a set $Z$ in a DAG $G$, written $X \perp_{G} Y \mid Z$, if **every** path between $X$ and $Y$ is blocked by $Z$.
 
 If $X$ and $Y$ are not $d$-separated by $Z$, they are **$d$-connected** given $Z$.
 ```
@@ -163,13 +163,13 @@ The connection between the graphical criterion ($d$-separation) and the probabil
 :label: causal-markov
 :class: dropdown
 
-If a DAG $\mathcal{G}$ is a causal model for a distribution $\mathbb{P}$, then every variable $X$ is conditionally independent of its non-descendants given its parents:
+If a DAG $G$ is a causal model for a distribution $\mathbb{P}$, then every variable $X$ is conditionally independent of its non-descendants given its parents:
 
 $$
 X \perp\!\!\!\perp \text{NonDesc}(X) \mid \text{Pa}(X)
 $$
 
-Equivalently: if $X \perp_{\mathcal{G}} Y \mid Z$ ($d$-separation), then $X \perp\!\!\!\perp Y \mid Z$ (conditional independence in $\mathbb{P}$).
+Equivalently: if $X \perp_{G} Y \mid Z$ ($d$-separation), then $X \perp\!\!\!\perp Y \mid Z$ (conditional independence in $\mathbb{P}$).
 ```
 
 The Causal Markov Condition ensures that $d$-separation implies conditional independence ([Verma & Pearl, 1990](https://arxiv.org/abs/1304.1108)). The converse - that every conditional independence in the data corresponds to a $d$-separation in the graph - requires an additional assumption.
@@ -178,9 +178,9 @@ The Causal Markov Condition ensures that $d$-separation implies conditional inde
 :label: faithfulness
 :class: dropdown
 
-A distribution $\mathbb{P}$ is **faithful** to a DAG $\mathcal{G}$ if the *only* conditional independencies in $\mathbb{P}$ are those entailed by $d$-separation in $\mathcal{G}$.
+A distribution $\mathbb{P}$ is **faithful** to a DAG $G$ if the *only* conditional independencies in $\mathbb{P}$ are those entailed by $d$-separation in $G$.
 
-Equivalently: if $X \perp\!\!\!\perp Y \mid Z$ in $\mathbb{P}$, then $X \perp_{\mathcal{G}} Y \mid Z$.
+Equivalently: if $X \perp\!\!\!\perp Y \mid Z$ in $\mathbb{P}$, then $X \perp_{G} Y \mid Z$.
 ```
 
 Together, the Causal Markov Condition and faithfulness give a one-to-one correspondence between $d$-separation statements and conditional independence relations ([Shalizi, 2025, Section 19.3](https://www.stat.cmu.edu/~cshalizi/ADAfaEPoV/ADAfaEPoV.pdf)).

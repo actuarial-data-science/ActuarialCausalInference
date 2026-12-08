@@ -32,7 +32,7 @@ The back-door criterion below gives the graphical test for when a candidate adju
 :class: dropdown
 :label: backdoor-criterion
 
-A set of variables $Z$ satisfies the **backdoor criterion** relative to the ordered pair $(T, Y)$ in a DAG $\mathcal{G}$ if:
+A set of variables $Z$ satisfies the **backdoor criterion** relative to the ordered pair $(T, Y)$ in a DAG $G$ if:
 
 1. No node in $Z$ is a **descendant** of $T$, and
 2. $Z$ **blocks every path** between $T$ and $Y$ that contains an arrow *into* $T$ (i.e. every "backdoor path").
@@ -50,12 +50,12 @@ The adjustment formula expresses the interventional CDF $\mathbb{P}(Y \le y \mid
 :label: backdoor-algorithm
 :class: dropdown
 
-**Input:** DAG $\mathcal{G}$, treatment $T$, outcome $Y$, candidate adjustment set $Z$
+**Input:** DAG $G$, treatment $T$, outcome $Y$, candidate adjustment set $Z$
 
 **Output:** `True` if $Z$ satisfies the backdoor criterion, `False` otherwise
 
 1. **Check descendant condition:** For each $z_i \in Z$:
-	1. If $z_i \in \text{Descendants}(T)$ in $\mathcal{G}$, return `False`
+	1. If $z_i \in \text{Descendants}(T)$ in $G$, return `False`
 2. **Enumerate backdoor paths:** Find all (undirected) paths between $T$ and $Y$ whose first edge points into $T$ (i.e. any path of the form $T \leftarrow \cdots\ Y$); the interior of such a path may itself contain colliders
 3. **Check blocking:** For each backdoor path $p$:
 	1. If $p$ is not blocked by $Z$ (applying the $d$-separation rules from {prf:ref}`blocked-path`), return `False`
@@ -86,7 +86,7 @@ When backdoor paths run through **unobserved** confounders and therefore cannot 
 :label: frontdoor-criterion
 :class: dropdown
 
-A set of variables $M$ satisfies the **frontdoor criterion** relative to $(T, Y)$ in a DAG $\mathcal{G}$ if:
+A set of variables $M$ satisfies the **frontdoor criterion** relative to $(T, Y)$ in a DAG $G$ if:
 
 1. $M$ **intercepts all directed paths** from $T$ to $Y$ (i.e. every causal path from $T$ to $Y$ passes through some $m \in M$),
 2. There is **no unblocked backdoor path** from $T$ to $M$, and
@@ -103,7 +103,7 @@ $$
 :label: frontdoor-algorithm
 :class: dropdown
 
-**Input:** DAG $\mathcal{G}$, treatment $T$, outcome $Y$, candidate mediator set $M$
+**Input:** DAG $G$, treatment $T$, outcome $Y$, candidate mediator set $M$
 
 **Output:** `True` if $M$ satisfies the frontdoor criterion, `False` otherwise
 
