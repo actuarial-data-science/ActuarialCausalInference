@@ -139,4 +139,4 @@ python -m ipykernel install --user --name claims-triage --display-name "Python (
 
 ## Acknowledgements
 
-We would like to thank Marco Breitig, Michael Mayer, and Jan Tilly for their comprehensive reviews and feedback that led to significant improvements of this tutorial. Furthermore, we would like to thank the [Data Science Working Group](https://www.actuarialdatascience.org) of the SAV for supporting this work.
+We would like to thank Marco Breitig, Ingo Füreder, Michael Mayer, Jan Tilly, and Audrey Yeo for their comprehensive reviews and feedback that led to significant improvements of this tutorial. Furthermore, we would like to thank the [Data Science Working Group](https://www.actuarialdatascience.org) of the SAV for supporting this work.
