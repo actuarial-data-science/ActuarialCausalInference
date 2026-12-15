@@ -2,7 +2,9 @@
 
 <p class="tutorial-subtitle">From Risk Measurement to Risk Management</p>
 
-This tutorial demonstrates how we can leverage modern causal machine learning (ML) and data science algorithms to infer causal effects from observational data. While standard ML performs very well at predicting outcomes, it often remains "causally blind" to the true risk drivers. By moving beyond passive risk measurement toward active and interventional risk management, we explore methods to quantify causal treatment effects in order to achieve effective risk mitigation. We apply this theory to actuarial use cases: assessing whether a health improvement programme is genuinely effective from purely observational data; and routing motor claims to the handler that minimises the combined ratio. Each demonstrates how naïve association misleads, and how causal inference can recover the unbiased effect of interest.
+This tutorial demonstrates how we can leverage modern causal machine learning (ML) and data science algorithms to infer causal effects from observational data. While standard ML performs very well at predicting outcomes, it often remains "causally blind" to the true risk drivers. By moving beyond passive risk measurement toward active and interventional risk management, we explore methods to quantify causal treatment effects in order to achieve effective risk mitigation. We apply this theory to actuarial use cases: assessing whether a health improvement programme is genuinely effective from purely observational data; and routing motor claims to the handler that minimises the combined ratio. Each demonstrates how naïve association misleads, and how causal inference can recover the unbiased effect of interest. We can then actively prevent losses before they occur or engage in effective disaster management.
+
+
 
 ## Introduction and overview
 This study has been carried out for the working group "Data Science" of the Swiss Association of Actuaries SAV, see [https://www.actuarialdatascience.org](https://www.actuarialdatascience.org).
@@ -11,85 +13,41 @@ The historical responsibility of the actuary has always been to ensure financial
 
 Today, in the era of AI, actuarial data science evolves towards prescriptive analytics and effective disaster management. Causal inference allows us to leverage modern AI algorithms to infer causal effects from observational data. While predictive models identify which factors are associated with loss, active risk management also requires understanding the causal effect of an intervention: "If we implement this preventative measure, by how much will we actually reduce the expected loss?".
 
-By identifying true causal risk drivers rather than mere symptoms, we move from passive risk measurement to active risk mitigation. We can then actively prevent losses before they occur or engage in effective disaster management.
+By identifying true causal risk drivers rather than mere symptoms, we move from passive risk measurement to active risk mitigation.
 
 ## Organisation
 
 ### Tutorial
-The tutorial guides the reader from foundational concepts, identification and inference of causal effects, to the validation of causal conclusions using sensitivity measures.
+The tutorial introduces foundational concepts of causal inference, as well as content on identification and inference of causal effects, to the validation of causal conclusions using sensitivity measures.
+
+```{image} tutorial/figs/causal_workflow.svg
+
+:width: 100%
+```
 
 
-**Stage 1 - {doc}`tutorial/concepts`:** Introduces the language of causal inference - treatments, potential outcomes, counterfactuals, confounding - and motivates why association is not causation, especially in actuarial applications.
-
-**Stage 2 - {doc}`tutorial/identification`:** Establishes *when* causal effects can be recovered from observational data. This requires verifying the causal assumptions, using graphical models to select correct adjustment sets, and choosing an identification strategy.
-- {doc}`tutorial/assumptions` - Consistency, SUTVA, positivity, exchangeability, and how to detect violations.
-- {doc}`tutorial/graphical_models` - DAGs, d-separation, and the three fundamental path structures (chains, forks, colliders).
-- {doc}`tutorial/methods` - Identification strategies: back-door and front-door adjustment (with their graphical criteria), instrumental variables, and causal discovery.
-
-**Stage 3 - {doc}`tutorial/inference`:** Covers *how* to estimate causal effects once identification is established. Methods range from classical propensity score approaches to modern machine learning estimators.
-- {doc}`tutorial/direct_adjustment` - G-computation, propensity score matching, inverse probability weighting, and the doubly robust estimators AIPW, TMLE and DML.
-- {doc}`tutorial/heterogeneous_effects` - Meta-learners and causal trees and forests for heterogeneous and individualised treatment effect estimation.
-- {doc}`tutorial/instrumental_variables` - Instrumental variables, two-stage least squares, and Mendelian randomization for unmeasured confounding.
-- {doc}`tutorial/quasi_experimental` - Difference-in-differences, regression discontinuity, and synthetic control.
-- {doc}`tutorial/bayesian` - Bayesian causal inference with BART and Bayesian Causal Forests.
-
-**Stage 4 - {doc}`tutorial/sensitivity`:** Validates causal conclusions by assessing their robustness to untestable assumptions and ensuring the resulting model is fair.
-- {doc}`tutorial/sensitivity_analysis` - Balance diagnostics, placebo tests, E-values, Rosenbaum bounds, and partial $R^2$ sensitivity analysis.
-- {doc}`tutorial/diagnostics_debiasing` - Catalogue of biases (confounding, selection, collider) and de-biasing strategies.
-
-
-The tutorial connects the identification theory from {doc}`tutorial/identification` with the estimation methods in {doc}`tutorial/inference` and the validation tools in {doc}`tutorial/sensitivity_analysis`.
 
 
 ### Actuarial Applications
 
-The actuarial application notebooks ground the tutorial theory in concrete workflows. The diagram below connects the two halves of this book side by side: on the left, the causal-inference-based workflow taught in the tutorial: Concepts, Identification, Inference, Validation, each posing the core question it answers and linking to its chapter. In the middle, the three application notebooks, drawn as bars that span exactly the workflow steps they include; and on the right, the insurance value chain, showing where along the business process, from new product development through underwriting, claims handling and portfolio management to reporting, these causal methods create value. 
+The actuarial application notebooks put the workflow into practice using simulated data on industry-related problems.
 
-```{raw} html
-<iframe id="apps-matrix" src="figure/applications_matrix.html?v=20261012c"
-        style="width:100%; border:none; height:640px;"
-        title="Actuarial applications across the causal-inference workflow"></iframe>
-<script>
-(function () {
-  var iframe = document.getElementById('apps-matrix');
+- **{doc}`Observational data <application/observational_data>`**
+  - **What and under which assumptions?** The average effect of a wellness programme on a health score. A DAG makes the adjustment assumptions explicit, and an unobserved confounder threatens exchangeability.
+  - **How is the effect estimated?** Compare regression, weighting, doubly robust estimation and matching.
+  - **How robust is the conclusion?** Use diagnostics, placebo tests and sensitivity analyses.
 
-  // Resolve the book's current theme: data-mode is auto|light|dark.
-  function currentTheme() {
-    var root = document.documentElement;
-    var theme = root.getAttribute('data-theme');
-    if (theme === 'light' || theme === 'dark') return theme;
-    var mode = root.getAttribute('data-mode') || 'auto';
-    if (mode === 'light' || mode === 'dark') return mode;
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  }
-  function sendTheme() {
-    if (iframe && iframe.contentWindow) {
-      iframe.contentWindow.postMessage({ type: 'set-theme', value: currentTheme() }, '*');
-    }
-  }
+- **{doc}`Claims triage <application/claims_triage>`**
+  - **What and under which assumptions?** The effect of specialist handling on claim costs, including how it varies by claim; identification assumes no unobserved confounding given claim features and sufficient overlap.
+  - **How is the effect estimated?** Use double machine learning and a causal forest.
+  - **How robust is the conclusion?** Assess sensitivity to unmeasured confounding.
 
-  window.addEventListener('message', function (e) {
-    if (!e.data) return;
-    if (e.data.type === 'matrix-height') {
-      iframe.style.height = (e.data.height + 20) + 'px';
-    } else if (e.data.type === 'matrix-ready') {
-      sendTheme();
-    }
-  });
+- **{doc}`Health interventions <application/health_interventions>`**
+  - **What and under which assumptions?** The effect of programme participation on mortality; the notebook simulates treatment and confounding.
+  - **How is the effect estimated?** Compare double machine learning, meta-learners and other estimators.
+  - **How robust is the conclusion?** Check simulated data and predictive models.
 
-  // Re-send whenever the book theme toggle flips data-mode or data-theme.
-  new MutationObserver(sendTheme).observe(document.documentElement, {
-    attributes: true, attributeFilter: ['data-mode', 'data-theme']
-  });
-  // Re-send when the OS theme changes while the book is in "auto" mode.
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', sendTheme);
-
-  iframe.addEventListener('load', sendTheme);
-  sendTheme();
-})();
-</script>
-```
-
+These applications illustrate how causal methods can support intelligent risk management: rather than only predicting who is at risk, we can estimate which interventions may reduce losses, for whom, and by how much. This helps actuaries target prevention programmes and allocate scarce claims-handling resources where they may have the greatest impact. The examples use simulated data; real-world decisions require credible causal assumptions and validation.
 
 ````{admonition} Setup: running the actuarial application notebooks on a Mac
 :class: tip, dropdown

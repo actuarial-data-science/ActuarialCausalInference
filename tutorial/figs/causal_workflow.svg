@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="460" viewBox="0 0 1080 460" role="img" font-family="Helvetica, Arial, sans-serif">
+  <title>Causal inference workflow</title>
+  <desc>Identification, inference, and validation proceed from left to right. Concepts underpin all three stages. Links in each stage lead to the relevant tutorial chapters.</desc>
+  <style>
+    .wf-foundation { fill: #eef3dd; stroke: #7d9f17; }
+    .wf-stage { fill: #f1f1ef; stroke: #5f625f; }
+    .wf-heading { fill: #34362f; font-weight: 600; }
+    .wf-detail { fill: #5f625f; }
+    .wf-link { fill: #48600e; text-decoration: underline; }
+    @media (prefers-color-scheme: dark) {
+      .wf-foundation { fill: #1f2a10; stroke: #aacb3f; }
+      .wf-stage { fill: #2a2a2d; stroke: #c2c5c2; }
+      .wf-heading { fill: #e6edf3; }
+      .wf-detail { fill: #c2c5c2; }
+      .wf-link { fill: #cfe39a; }
+    }
+  </style>
+
+  <rect class="wf-foundation" x="10" y="10" width="1060" height="100" rx="8"/>
+  <a href="tutorial/concepts.html"><text class="wf-heading" x="540" y="38" text-anchor="middle" font-size="17">1 · Concepts</text></a>
+  <text class="wf-detail" x="540" y="61" text-anchor="middle" font-size="13">Why is association not causation?</text>
+  <text class="wf-detail" x="540" y="83" text-anchor="middle" font-size="13">Potential outcomes, treatments, counterfactuals and confounding</text>
+
+  <g transform="translate(0 125)">
+  <path class="wf-stage" d="M10 12 H318 L340 53 L318 94 H10 Z"/>
+  <a href="tutorial/identification.html"><text class="wf-heading" x="25" y="39" font-size="17">2 · Identification</text></a>
+  <text class="wf-detail" x="25" y="61" font-size="13">
+    <tspan x="25">What do we estimate, and under</tspan>
+    <tspan x="25" dy="18">which assumptions?</tspan>
+  </text>
+  <text class="wf-detail" x="25" y="124" font-size="12">
+    <tspan x="25">Determine when an effect can be recovered</tspan>
+    <tspan x="25" dy="16">from observational data.</tspan>
+  </text>
+  <a href="tutorial/assumptions.html"><text class="wf-link" x="25" y="167" font-size="13">Assumptions</text></a>
+  <text class="wf-detail" x="25" y="184" font-size="12">Consistency, SUTVA, positivity, exchangeability</text>
+  <a href="tutorial/graphical_models.html"><text class="wf-link" x="25" y="213" font-size="13">Graphical models</text></a>
+  <text class="wf-detail" x="25" y="230" font-size="12">DAGs, d-separation, chains, forks, colliders</text>
+  <a href="tutorial/methods.html"><text class="wf-link" x="25" y="259" font-size="13">Identification strategies</text></a>
+  <text class="wf-detail" x="25" y="276" font-size="12">
+    <tspan x="25">Back-door and front-door adjustment,</tspan>
+    <tspan x="25" dy="16">instruments, causal discovery</tspan>
+  </text>
+
+  <path class="wf-stage" d="M375 12 H683 L705 53 L683 94 H375 Z"/>
+  <a href="tutorial/inference.html"><text class="wf-heading" x="390" y="39" font-size="17">3 · Inference</text></a>
+  <text class="wf-detail" x="390" y="61" font-size="13">How can the effect be estimated?</text>
+  <text class="wf-detail" x="390" y="117" font-size="12">Estimate identified effects using:</text>
+  <a href="tutorial/direct_adjustment.html"><text class="wf-link" x="390" y="143" font-size="13">Direct adjustment</text></a>
+  <text class="wf-detail" x="390" y="159" font-size="12">G-computation, matching, IPW, AIPW, TMLE, DML</text>
+  <a href="tutorial/heterogeneous_effects.html"><text class="wf-link" x="390" y="185" font-size="13">Heterogeneous effects</text></a>
+  <text class="wf-detail" x="390" y="201" font-size="12">Meta-learners, causal trees and forests</text>
+  <a href="tutorial/instrumental_variables.html"><text class="wf-link" x="390" y="227" font-size="13">Instrumental variables</text></a>
+  <text class="wf-detail" x="390" y="243" font-size="12">2SLS, Mendelian randomization</text>
+  <a href="tutorial/quasi_experimental.html"><text class="wf-link" x="390" y="269" font-size="13">Quasi-experimental methods</text></a>
+  <text class="wf-detail" x="390" y="285" font-size="12">Difference-in-differences, RD, synthetic control</text>
+  <a href="tutorial/bayesian.html"><text class="wf-link" x="390" y="311" font-size="13">Bayesian methods: BART and causal forests</text></a>
+
+  <path class="wf-stage" d="M740 12 H1048 L1070 53 L1048 94 H740 Z"/>
+  <a href="tutorial/sensitivity.html"><text class="wf-heading" x="755" y="39" font-size="17">4 · Validation</text></a>
+  <text class="wf-detail" x="755" y="61" font-size="13">How robust is the conclusion?</text>
+  <text class="wf-detail" x="755" y="117" font-size="12">
+    <tspan x="755">Assess the sensitivity of causal conclusions</tspan>
+    <tspan x="755" dy="16">to untestable assumptions.</tspan>
+  </text>
+  <a href="tutorial/sensitivity_analysis.html"><text class="wf-link" x="755" y="165" font-size="13">Sensitivity analysis</text></a>
+  <text class="wf-detail" x="755" y="182" font-size="12">
+    <tspan x="755">Balance diagnostics, placebo tests, E-values,</tspan>
+    <tspan x="755" dy="16">Rosenbaum bounds and partial R²</tspan>
+  </text>
+  <a href="tutorial/diagnostics_debiasing.html"><text class="wf-link" x="755" y="231" font-size="13">Diagnostics and de-biasing</text></a>
+  <text class="wf-detail" x="755" y="248" font-size="12">
+    <tspan x="755">Confounding, selection and collider bias;</tspan>
+    <tspan x="755" dy="16">strategies for addressing them</tspan>
+  </text>
+
+  </g>
+</svg>
